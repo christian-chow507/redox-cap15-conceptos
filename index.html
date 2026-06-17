@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxidación y Reducción — Química 12vo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --azul:      #185FA5;
+    --azul-med:  #2E75B6;
+    --azul-claro:#D6E4F7;
+    --azul-pale: #EBF3FB;
+    --verde-bg:  #EAF3DE;
+    --verde-bd:  #97C459;
+    --verde-dk:  #1D6038;
+    --ambar:     #BA7517;
+    --ambar-bg:  #FEF3C7;
+    --rojo:      #C0392B;
+    --rojo-bg:   #FDECEA;
+    --naranja-bg:#FFF3E8;
+    --naranja-bd:#FFA040;
+    --navy:      #042C53;
+    --gris:      #6B7280;
+    --gris-bg:   #F3F4F6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; font-size: 15px; color: #1A1A1A; background: #F8FAFC; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--navy); display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  nav a { color: #CBD5E1; text-decoration: none; font-size: 12px; padding: 4px 10px; border-radius: 4px; transition: background .2s; }
+  nav a:hover { background: var(--azul); color: #fff; }
+  nav .nav-title { color: #F59E0B; font-weight: bold; font-size: 13px; align-self: center; margin-right: 8px; }
+
+  /* LAYOUT */
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* PORTADA */
+  .cover { background: linear-gradient(135deg, var(--navy) 0%, var(--azul) 100%); color: #fff; border-radius: 12px; padding: 40px 32px; margin-bottom: 32px; text-align: center; }
+  .cover h1 { font-size: 2.2rem; margin-bottom: 8px; }
+  .cover .sub { font-size: 1rem; opacity: .8; margin-bottom: 20px; }
+  .cover .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cover .badge { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); border-radius: 20px; padding: 4px 16px; font-size: 13px; }
+
+  /* LEE ESTO PRIMERO */
+  .lee-box { background: var(--verde-bg); border: 2px solid var(--verde-bd); border-left: 6px solid var(--verde-dk); border-radius: 8px; padding: 20px 24px; margin-bottom: 28px; }
+  .lee-box h3 { color: var(--verde-dk); margin-bottom: 12px; font-size: 1rem; }
+  .lee-box p { margin-bottom: 8px; line-height: 1.6; }
+  .lee-box strong { color: var(--verde-dk); }
+
+  /* SECTION HEADERS */
+  .sec-header { background: var(--azul); color: #fff; border-radius: 8px 8px 0 0; padding: 12px 20px; display: flex; align-items: center; gap: 10px; margin-top: 36px; }
+  .sec-header .num { background: rgba(255,255,255,.25); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; flex-shrink: 0; }
+  .sec-header h2 { font-size: 1.1rem; }
+  .card { background: #fff; border: 1px solid #D1D5DB; border-top: none; border-radius: 0 0 8px 8px; padding: 20px 24px; margin-bottom: 8px; }
+
+  /* TABLA MAESTRA */
+  .decision-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  .decision-table th { background: var(--navy); color: #fff; padding: 10px 14px; text-align: left; }
+  .decision-table td { padding: 9px 14px; border-bottom: 1px solid #E5E7EB; }
+  .decision-table tr:nth-child(even) td { background: var(--azul-pale); }
+  .decision-table tr:hover td { background: var(--azul-claro); }
+
+  /* FORMULA BLOCK */
+  .formula-block { background: var(--verde-bg); border: 1.5px solid var(--verde-bd); border-left: 5px solid var(--verde-dk); border-radius: 6px; padding: 16px 20px; margin: 16px 0; }
+  .formula-block h4 { color: var(--verde-dk); margin-bottom: 10px; font-size: .95rem; }
+  .formula-block .big-formula { font-size: 1.1rem; text-align: center; padding: 8px 0; }
+
+  /* VARIABLE TABLE */
+  .var-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  .var-table th { background: var(--azul-med); color: #fff; padding: 7px 12px; text-align: left; }
+  .var-table td { padding: 7px 12px; border-bottom: 1px solid #E5E7EB; }
+  .var-table tr:nth-child(even) td { background: var(--azul-pale); }
+
+  /* REGLA BLOCK */
+  .rule-block { border: 1.5px solid var(--azul-med); border-left: 6px solid var(--azul); border-radius: 6px; padding: 16px 20px; margin: 14px 0; background: var(--azul-pale); }
+  .rule-block .rule-num { font-size: 1.5rem; font-weight: bold; color: var(--azul); float: left; margin-right: 12px; line-height: 1; }
+  .rule-block h4 { color: var(--azul); margin-bottom: 8px; font-size: .95rem; }
+  .rule-block .tip { background: var(--ambar-bg); border-left: 4px solid var(--ambar); padding: 8px 12px; border-radius: 4px; margin-top: 10px; font-size: 13.5px; }
+  .rule-block .tip strong { color: var(--ambar); }
+  .rule-block ul { margin: 8px 0 0 20px; }
+  .rule-block li { margin-bottom: 4px; line-height: 1.5; }
+
+  /* ANALOGY BOX */
+  .analogy-box { background: var(--ambar-bg); border-left: 5px solid var(--ambar); border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .analogy-box h4 { color: var(--ambar); margin-bottom: 8px; font-size: .9rem; }
+
+  /* EXAMPLE BLOCK */
+  .example-block { border-left: 5px solid var(--azul); background: #fff; border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 16px 0; border: 1px solid var(--azul-claro); border-left: 5px solid var(--azul); }
+  .example-block h4 { color: var(--azul); margin-bottom: 12px; font-size: .95rem; }
+  .step { display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+  .step-circle { width: 26px; height: 26px; border-radius: 50%; background: var(--azul); color: #fff; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-content { flex: 1; line-height: 1.6; }
+  .step-content strong { color: var(--azul); }
+  .result-box { background: var(--verde-bg); border: 2px solid var(--verde-bd); border-radius: 6px; padding: 10px 16px; text-align: center; font-size: 1.05rem; margin-top: 8px; }
+
+  /* WARN / ERROR */
+  .warn-box { background: var(--rojo-bg); border: 1.5px solid var(--rojo); border-left: 5px solid var(--rojo); border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .warn-box h4 { color: var(--rojo); margin-bottom: 8px; font-size: .9rem; }
+  .warn-box li { color: #7B2020; margin-bottom: 4px; margin-left: 18px; }
+
+  /* GREEN BOX */
+  .green-box { background: var(--verde-bg); border: 1.5px solid var(--verde-dk); border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .green-box li { margin-left: 18px; margin-bottom: 4px; line-height: 1.5; }
+
+  /* EXTRA SECTION */
+  .extra-header { background: var(--naranja-bd); color: #fff; border-radius: 8px 8px 0 0; padding: 12px 20px; margin-top: 36px; }
+  .extra-card { background: var(--naranja-bg); border: 1.5px solid var(--naranja-bd); border-top: none; border-radius: 0 0 8px 8px; padding: 20px 24px; }
+  .extra-example { border-left: 5px solid var(--naranja-bd); background: #fff; padding: 16px 20px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+
+  /* COMPARISON TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+  .comp-table th { background: var(--navy); color: #fff; padding: 10px 14px; text-align: center; }
+  .comp-table td { padding: 9px 14px; border-bottom: 1px solid #E5E7EB; text-align: center; }
+  .comp-table tr:nth-child(even) td { background: var(--azul-pale); }
+  .comp-table .ox { color: var(--rojo); font-weight: bold; }
+  .comp-table .red { color: var(--verde-dk); font-weight: bold; }
+
+  /* CHEATSHEET */
+  .cheatsheet { background: var(--navy); color: #CBD5E1; border-radius: 12px; padding: 28px; margin-top: 36px; }
+  .cheatsheet h2 { color: #F59E0B; text-align: center; margin-bottom: 20px; font-size: 1.2rem; }
+  .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cs-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 14px 16px; }
+  .cs-card h4 { color: #60A5FA; margin-bottom: 10px; font-size: .9rem; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 6px; }
+  .cs-card li { margin-left: 16px; margin-bottom: 5px; font-size: 13px; line-height: 1.5; }
+  .cs-card .formula-line { background: rgba(255,255,255,.1); border-radius: 4px; padding: 4px 10px; margin: 4px 0; font-size: 13px; }
+  .cs-highlight { color: #34D399; font-weight: bold; }
+  .cs-warn { color: #FCA5A5; }
+
+  /* PRACTICE TABLE */
+  .practice-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+  .practice-table th { background: var(--azul-med); color: #fff; padding: 9px 12px; text-align: left; }
+  .practice-table td { padding: 8px 12px; border-bottom: 1px solid #E5E7EB; vertical-align: top; }
+  .practice-table tr:nth-child(even) td { background: var(--azul-pale); }
+  .answer { color: var(--verde-dk); font-weight: bold; }
+
+  /* STEP PROCESS */
+  .steps-numbered { counter-reset: step-counter; }
+  .step-n { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+  .step-n-circle { min-width: 28px; height: 28px; border-radius: 50%; background: var(--azul-med); color: #fff; font-weight: bold; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-n-body { flex: 1; line-height: 1.65; }
+  .sub-step { background: var(--gris-bg); border-radius: 4px; padding: 8px 12px; margin: 6px 0; font-size: 13.5px; }
+  .emphasis { color: var(--azul); font-weight: bold; }
+  .ox-color { color: var(--rojo); font-weight: bold; }
+  .red-color { color: var(--verde-dk); font-weight: bold; }
+
+  @media (max-width: 640px) {
+    .cs-grid { grid-template-columns: 1fr; }
+    .cover h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-title">⚗️ Redox</span>
+  <a href="#tabla">Mapa</a>
+  <a href="#concepto1">Ox/Red</a>
+  <a href="#concepto2">7 Reglas</a>
+  <a href="#nomenclatura-practica">Nomenclatura</a>
+  <a href="#concepto3">Agentes</a>
+  <a href="#concepto4">Ion-Electrón</a>
+  <a href="#ejemplo-profe">Ej. Profe</a>
+  <a href="#concepto5">Ácido/Básico</a>
+  <a href="#concepto6">Desproporción</a>
+  <a href="#practica">Práctica</a>
+  <a href="#comparativa">Comparativa</a>
+  <a href="#cheatsheet">Cheatsheet</a>
+</nav>
+
+<main>
+
+<!-- PORTADA -->
+<div class="cover">
+  <div style="font-size:3rem; margin-bottom:10px;">⚗️</div>
+  <h1>Oxidación y Reducción</h1>
+  <p class="sub">Capítulo 15 — Documento de Estudio Completo con Énfasis en Nomenclatura</p>
+  <div class="badges">
+    <span class="badge">📚 Química</span>
+    <span class="badge">🎓 12vo Grado</span>
+    <span class="badge">📅 Junio 2026</span>
+    <span class="badge">⏱ 2 días de estudio</span>
+  </div>
+</div>
+
+<!-- LEE ESTO PRIMERO -->
+<div class="lee-box">
+  <h3>📌 LEE ESTO PRIMERO</h3>
+  <p><strong>Cubre:</strong> Conceptos de oxidación/reducción, las 7 reglas para asignar números de oxidación, identificación de agentes oxidante/reductor, y balanceo de ecuaciones redox por el Método Ion-Electrón en medio ácido y básico.</p>
+  <p><strong>Más probable en examen:</strong> (1) Asignar números de oxidación correctamente — <strong>si esto falla, todo lo demás falla</strong>. (2) Identificar qué se oxida y qué se reduce. (3) Balancear ecuaciones redox por el método Ion-Electrón en solución ácida.</p>
+  <p><strong>Por qué importa:</strong> La nomenclatura es la base. Sin saber que Cr en Cr₂O₇²⁻ es +6 y que pasa a +3, no puedes plantear las medias reacciones. Empieza siempre por los números de oxidación.</p>
+</div>
+
+<!-- TABLA MAESTRA -->
+<section id="tabla">
+  <div class="sec-header"><div class="num">🗺</div><h2>TABLA MAESTRA DE DECISIÓN</h2></div>
+  <div class="card">
+    <table class="decision-table">
+      <thead><tr><th>Si necesitas…</th><th>Entonces usa…</th><th>Sección</th></tr></thead>
+      <tbody>
+        <tr><td>Identificar oxidación / reducción</td><td>Busca quién PIERDE o GANA e⁻ (OIL RIG)</td><td><a href="#concepto1">Concepto 1</a></td></tr>
+        <tr><td>Asignar número de oxidación</td><td>Las 7 Reglas de la Tabla 15.1</td><td><a href="#concepto2">Concepto 2</a></td></tr>
+        <tr><td>Saber quién es agente oxidante/reductor</td><td>Tabla de terminología redox</td><td><a href="#concepto3">Concepto 3</a></td></tr>
+        <tr><td>Balancear ecuaciones redox</td><td>Método Ion-Electrón (5 pasos)</td><td><a href="#concepto4">Concepto 4</a></td></tr>
+        <tr><td>Distinguir ácido vs básico en balance</td><td>Tabla comparativa ácido/básico</td><td><a href="#concepto5">Concepto 5</a></td></tr>
+        <tr><td>Reconocer desproporción</td><td>Mismo elemento → 2 productos con #Ox distintos</td><td><a href="#concepto6">Concepto 6</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONCEPTO 1 — OXIDACIÓN Y REDUCCIÓN
+══════════════════════════════════════════════════════════ -->
+<section id="concepto1">
+  <div class="sec-header"><div class="num">1</div><h2>OXIDACIÓN Y REDUCCIÓN — Lo esencial ✓</h2></div>
+  <div class="card">
+
+    <div class="formula-block">
+      <h4>Definición</h4>
+      <p><strong style="color:var(--rojo)">Oxidación</strong> = un átomo o ion <strong>PIERDE</strong> uno o más electrones (e⁻). El #Ox <strong>sube</strong>.</p>
+      <p style="margin-top:8px"><strong style="color:var(--verde-dk)">Reducción</strong> = un átomo o ion <strong>GANA</strong> uno o más electrones (e⁻). El #Ox <strong>baja</strong>.</p>
+      <p style="margin-top:8px">⚠️ Siempre ocurren <strong>juntos</strong>. Si uno se oxida, el otro se reduce → reacción <strong>REDOX</strong>.</p>
+    </div>
+
+    <div class="analogy-box">
+      <h4>💡 ANALOGÍA + MNEMOTÉCNICO OBLIGATORIO</h4>
+      <p>Imagina que tienes $10 (electrones) y se los das a tu amigo. <strong>Tú perdiste</strong> → fuiste <strong>OXIDADO</strong>. Tu amigo <strong>ganó</strong> → fue <strong>REDUCIDO</strong>. El dinero (e⁻) no se crea ni destruye, solo se transfiere.</p>
+      <p style="margin-top:12px; font-size:1.1rem; font-weight:bold; color:var(--azul)">OIL RIG → Oxidation Is Loss | Reduction Is Gain</p>
+    </div>
+
+    <div class="rule-block">
+      <h4>⚛️ Medias Reacciones (Half-Reactions)</h4>
+      <p>Cada redox se separa en <strong>dos medias reacciones</strong>. Las reglas son fijas:</p>
+      <ul style="margin: 8px 0 0 20px;">
+        <li><span class="red-color">Oxidación</span>: los e⁻ aparecen en el lado <strong>derecho</strong> (producto): &nbsp; \( \text{Fe} \to \text{Fe}^{3+} + 3e^- \)</li>
+        <li><span class="red-color">Reducción</span>: los e⁻ aparecen en el lado <strong>izquierdo</strong> (reactivo): &nbsp; \( \text{Ag}^+ + e^- \to \text{Ag} \)</li>
+      </ul>
+    </div>
+
+    <div class="example-block">
+      <h4>✏️ Ejemplos Resueltos — Problema 15.1</h4>
+      <p style="margin-bottom:10px">Identifica si cada media reacción es oxidación o reducción:</p>
+      <div class="step"><div class="step-circle">a</div><div class="step-content">\( \text{Cu}^{2+} + 2e^- \to \text{Cu} \) &nbsp;→ Cu²⁺ <strong>GANA</strong> 2e⁻ → <span class="red-color">REDUCCIÓN</span></div></div>
+      <div class="step"><div class="step-circle">b</div><div class="step-content">\( \text{Fe} \to \text{Fe}^{3+} + 3e^- \) &nbsp;→ Fe <strong>PIERDE</strong> 3e⁻ → <span class="ox-color">OXIDACIÓN</span></div></div>
+      <div class="step"><div class="step-circle">c</div><div class="step-content">\( \text{Cr}^{2+} \to \text{Cr}^{3+} + e^- \) &nbsp;→ Cr²⁺ <strong>PIERDE</strong> 1e⁻ → <span class="ox-color">OXIDACIÓN</span></div></div>
+      <div class="step"><div class="step-circle">d</div><div class="step-content">\( \text{Li}^+ + e^- \to \text{Li} \) &nbsp;→ Li⁺ <strong>GANA</strong> 1e⁻ → <span class="red-color">REDUCCIÓN</span></div></div>
+    </div>
+
+    <div class="warn-box">
+      <h4>⛔ ERRORES COMUNES</h4>
+      <ul>
+        <li><strong>Error 1:</strong> "Oxidado" no significa que tenga oxígeno. Significa que PERDIÓ electrones.</li>
+        <li><strong>Error 2:</strong> Confundir hacia qué lado van los e⁻. Aprende de memoria: reducción = e⁻ a la izquierda.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONCEPTO 2 — LAS 7 REGLAS
+══════════════════════════════════════════════════════════ -->
+<section id="concepto2">
+  <div class="sec-header"><div class="num">2</div><h2>LAS 7 REGLAS — Números de Oxidación ✓</h2></div>
+  <div class="card">
+
+    <div class="formula-block">
+      <h4>¿Qué es un número de oxidación?</h4>
+      <p>Es un número asignado a cada átomo que indica cuántos electrones "perdió" (+) o "ganó" (−) ficticiamente. <strong>No siempre representa una carga real</strong> — es una herramienta contable.</p>
+    </div>
+
+    <!-- REGLA 1 -->
+    <div class="rule-block">
+      <span class="rule-num">1</span>
+      <h4>REGLA MAESTRA — La suma siempre cierra</h4>
+      <ul>
+        <li>En una <strong>molécula neutra</strong>: suma de todos los #Ox = <strong>0</strong></li>
+        <li>En un <strong>ion poliatómico</strong>: suma = <strong>carga del ion</strong></li>
+      </ul>
+      <p style="margin-top:10px">Ejemplo CO₂ (neutra): &nbsp; \( C + 2(-2) = 0 \Rightarrow C = +4 \)</p>
+      <p>Ejemplo SO₄²⁻ (ion −2): &nbsp; \( S + 4(-2) = -2 \Rightarrow S = +6 \)</p>
+      <div class="tip"><strong>💡 TIP:</strong> Esta es tu CALCULADORA. Siempre úsala al final para encontrar el átomo desconocido. Conoces todos menos uno → despeja.</div>
+    </div>
+
+    <!-- REGLA 2 -->
+    <div class="rule-block">
+      <span class="rule-num">2</span>
+      <h4>Elemento puro = 0</h4>
+      <p>Cualquier elemento en su <strong>estado natural</strong> tiene #Ox = 0. Aplica a monodatómicos (Na, Fe, Al) y diatómicos (H₂, O₂, N₂, F₂, Cl₂, Br₂, I₂).</p>
+      <p style="margin-top:8px">Ejemplos: &nbsp; \(\text{Na}^0\), &nbsp; \(\text{Fe}^0\), &nbsp; \(\text{Br}_2\) (cada Br = 0), &nbsp; \(\text{Cl}_2\) (cada Cl = 0)</p>
+      <div class="tip"><strong>💡 TRUCO:</strong> Los 7 diatómicos naturales: <strong>H₂ N₂ O₂ F₂ Cl₂ Br₂ I₂</strong>. Memoriza "HNOFClBrI" o ubícalos en forma de 7 en la tabla periódica. El estado natural de un elemento es siempre 0.</div>
+    </div>
+
+    <!-- REGLA 3 -->
+    <div class="rule-block">
+      <span class="rule-num">3</span>
+      <h4>Ion monodatómico = su carga</h4>
+      <p>Si un átomo aparece SOLO como ion, su #Ox = su carga iónica.</p>
+      <p style="margin-top:8px">Ejemplos: &nbsp; Na⁺ → +1 &nbsp;|&nbsp; Mg²⁺ → +2 &nbsp;|&nbsp; Fe³⁺ → +3 &nbsp;|&nbsp; Cl⁻ → −1 &nbsp;|&nbsp; O²⁻ → −2</p>
+      <div class="tip"><strong>💡 TIP:</strong> En ecuaciones iónicas, si ves un ion solo (no en molécula), aplica esta regla directamente. No necesitas calcular nada.</div>
+    </div>
+
+    <!-- REGLA 4 -->
+    <div class="rule-block">
+      <span class="rule-num">4</span>
+      <h4>Metales Grupo 1A y 2A (en compuestos)</h4>
+      <ul>
+        <li><strong>Grupo 1A</strong> (Li, Na, K, Rb, Cs): siempre <strong>+1</strong> en compuestos</li>
+        <li><strong>Grupo 2A</strong> (Be, Mg, Ca, Sr, Ba): siempre <strong>+2</strong> en compuestos</li>
+      </ul>
+      <p style="margin-top:8px">Ejemplos: NaCl → Na=+1 &nbsp;|&nbsp; MgO → Mg=+2 &nbsp;|&nbsp; K₂SO₄ → K=+1</p>
+      <div class="tip"><strong>💡 TRUCO TABLA PERIÓDICA:</strong> El grupo 1A tiene 1 electrón de valencia → lo cede → +1. El grupo 2A tiene 2 → los cede → +2. El número de grupo = número de oxidación para estos metales.</div>
+    </div>
+
+    <!-- REGLA 5 -->
+    <div class="rule-block">
+      <span class="rule-num">5</span>
+      <h4>Halógenos — Grupo 7A (F, Cl, Br, I)</h4>
+      <ul>
+        <li><strong>Flúor (F):</strong> SIEMPRE −1. Es el más electronegativo — nunca cede electrones.</li>
+        <li><strong>Cl, Br, I:</strong> normalmente −1, <strong>EXCEPTO</strong> cuando están con O o con F → se vuelven positivos.</li>
+      </ul>
+      <p style="margin-top:8px">Ejemplos: HCl → Cl=−1 &nbsp;|&nbsp; HClO₃ → Cl=+5 (usa Regla 1)</p>
+      <div class="tip"><strong>💡 REGLA ESPECIAL DEL PROFE:</strong> Si un elemento electronegativo se une con uno <em>más</em> electronegativo, actúa como POSITIVO. Ejemplo: SO₄²⁻ — S es electronegativo, pero O es MÁS electronegativo, entonces S actúa como +6.</div>
+    </div>
+
+    <!-- REGLA 6 -->
+    <div class="rule-block">
+      <span class="rule-num">6</span>
+      <h4>Oxígeno: casi siempre −2 — 3 EXCEPCIONES</h4>
+      <ul>
+        <li><strong>Normal (99% de casos):</strong> O = −2</li>
+        <li><strong>Excepción 1 — Peróxidos</strong> (H₂O₂, Na₂O₂, …): O = <strong>−1</strong></li>
+        <li><strong>Excepción 2 — OF₂</strong> (fluoruro de oxígeno): O = <strong>+1</strong> (F es más electronegativo)</li>
+        <li><strong>Excepción 3 — Superóxidos</strong> (O₂⁻): O = −½ (raro, casi no entra)</li>
+      </ul>
+      <div class="tip"><strong>💡 CLAVE EXAMEN:</strong> Si ves H₂O₂, el O = −1, NO −2. Esto cambia todos los cálculos siguientes.</div>
+    </div>
+
+    <!-- REGLA 7 -->
+    <div class="rule-block">
+      <span class="rule-num">7</span>
+      <h4>Hidrógeno: +1 con no-metales | −1 con metales (HIDRURO)</h4>
+      <ul>
+        <li><strong>Con no-metales</strong> (lo más común): H = <strong>+1</strong><br>Ejemplos: HCl, H₂O, H₂SO₄, HNO₃</li>
+        <li><strong>Con metales</strong>: H = <strong>−1</strong> → se llama <strong>HIDRURO</strong><br>Ejemplos: NaH, CaH₂, LiH</li>
+      </ul>
+      <div class="tip"><strong>💡 TIP:</strong> H con metal = hidruro = H negativo. H con no-metal = ácido o compuesto normal = H positivo. Si dudas, el H es casi siempre +1.</div>
+    </div>
+
+    <!-- TABLA 15.2 DIDÁCTICA -->
+    <h3 style="color:var(--azul); margin: 24px 0 12px; border-bottom: 2px solid var(--azul-claro); padding-bottom: 6px;">📊 TABLA 15.2 — Cómo se calcula paso a paso</h3>
+    <table class="decision-table">
+      <thead><tr><th>Fórmula</th><th>#s Oxidación</th><th>Regla usada</th><th>Cálculo detallado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Br₂</strong></td><td>Br = 0</td><td>Regla 2</td><td>Diatómico puro → cada Br = 0</td></tr>
+        <tr><td><strong>Ba²⁺</strong></td><td>Ba = +2</td><td>Regla 3</td><td>Ion monodatómico → #Ox = carga = +2</td></tr>
+        <tr><td><strong>CO₂</strong></td><td>C=+4, O=−2</td><td>R6 y R1</td><td>O=−2 (R6). Mol. neutra → \(C + 2(-2)=0\) → C=+4</td></tr>
+        <tr><td><strong>Al₂O₃</strong></td><td>Al=+3, O=−2</td><td>R6 y R1</td><td>O=−2 → \(2Al + 3(-2)=0\) → 2Al=+6 → Al=+3</td></tr>
+        <tr><td><strong>HClO₃</strong></td><td>H=+1, Cl=+5, O=−2</td><td>R7, R6, R1</td><td>H=+1, O=−2 → \((+1)+Cl+3(-2)=0\) → Cl=+5</td></tr>
+        <tr><td><strong>SO₄²⁻</strong></td><td>S=+6, O=−2</td><td>R6 y R1</td><td>Ion (−2). O=−2 → \(S+4(-2)=-2\) → S=+6 (O más electroneg.)</td></tr>
+        <tr><td><strong>CH₂O</strong></td><td>C=0, H=+1, O=−2</td><td>R7, R6, R1</td><td>H=+1, O=−2 → \(C+2(+1)+(-2)=0\) → C=0</td></tr>
+        <tr><td><strong>MnO₄⁻</strong></td><td>Mn=+7, O=−2</td><td>R6 y R1</td><td>Ion (−1). O=−2 → \(Mn+4(-2)=-1\) → Mn=+7 (¡sale mucho!)</td></tr>
+        <tr><td><strong>Cr₂O₇²⁻</strong></td><td>Cr=+6, O=−2</td><td>R6 y R1</td><td>Ion (−2). O=−2 → \(2Cr+7(-2)=-2\) → 2Cr=+12 → Cr=+6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PRÁCTICA DE NOMENCLATURA
+══════════════════════════════════════════════════════════ -->
+<section id="nomenclatura-practica">
+  <div class="sec-header"><div class="num">📝</div><h2>PRÁCTICA DE NOMENCLATURA — ¡Esto va primero siempre!</h2></div>
+  <div class="card">
+
+    <div class="warn-box">
+      <h4>⚡ PRIORIDAD TOTAL</h4>
+      <ul>
+        <li>Si la nomenclatura falla, todo lo demás falla. Practica esto antes de intentar balancear cualquier ecuación.</li>
+        <li>En el examen: asigna #s de oxidación a TODOS los elementos antes de escribir una sola media reacción.</li>
+      </ul>
+    </div>
+
+    <table class="practice-table" style="margin-top:16px">
+      <thead><tr><th>Compuesto</th><th>Tu respuesta</th><th>Respuesta correcta</th><th>Regla clave</th></tr></thead>
+      <tbody>
+        <tr><td><strong>NCl₃</strong></td><td><em>N=?, Cl=?</em></td><td class="answer">N=+3, Cl=−1</td><td>Cl=−1 (R5) → N+3(−1)=0 → N=+3</td></tr>
+        <tr><td><strong>CO₃²⁻</strong></td><td><em>C=?, O=?</em></td><td class="answer">C=+4, O=−2</td><td>O=−2 (R6), ion−2 → C+3(−2)=−2 → C=+4</td></tr>
+        <tr><td><strong>H₃PO₄</strong></td><td><em>H=?, P=?, O=?</em></td><td class="answer">H=+1, P=+5, O=−2</td><td>H=+1, O=−2 → 3(+1)+P+4(−2)=0 → P=+5</td></tr>
+        <tr><td><strong>MnO₄⁻</strong></td><td><em>Mn=?, O=?</em></td><td class="answer">Mn=+7, O=−2</td><td>Ion(−1) → Mn+4(−2)=−1 → Mn=+7</td></tr>
+        <tr><td><strong>Cr₂O₇²⁻</strong></td><td><em>Cr=?, O=?</em></td><td class="answer">Cr=+6, O=−2</td><td>Ion(−2) → 2Cr+7(−2)=−2 → 2Cr=12 → Cr=+6</td></tr>
+        <tr><td><strong>H₂O₂</strong></td><td><em>H=?, O=?</em></td><td class="answer">H=+1, O=−1</td><td>¡PERÓXIDO! O=−1 (Excepción R6)</td></tr>
+        <tr><td><strong>K₂Cr₂O₇</strong></td><td><em>K=?, Cr=?, O=?</em></td><td class="answer">K=+1, Cr=+6, O=−2</td><td>K=+1 (R4), O=−2 → 2(+1)+2Cr+7(−2)=0 → Cr=+6</td></tr>
+        <tr><td><strong>FeSO₄</strong></td><td><em>Fe=?, S=?, O=?</em></td><td class="answer">Fe=+2, S=+6, O=−2</td><td>SO₄²⁻→S=+6; mol.neutra → Fe+(−2)=0 → Fe=+2</td></tr>
+        <tr><td><strong>HClO₃</strong></td><td><em>H=?, Cl=?, O=?</em></td><td class="answer">H=+1, Cl=+5, O=−2</td><td>H=+1, O=−2 → (1)+Cl+3(−2)=0 → Cl=+5</td></tr>
+        <tr><td><strong>NaH</strong></td><td><em>Na=?, H=?</em></td><td class="answer">Na=+1, H=−1</td><td>Na es metal (R4)=+1. H con metal = HIDRURO = −1 (R7)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONCEPTO 3 — AGENTES
+══════════════════════════════════════════════════════════ -->
+<section id="concepto3">
+  <div class="sec-header"><div class="num">3</div><h2>AGENTES OXIDANTE y REDUCTOR ✓</h2></div>
+  <div class="card">
+
+    <table class="comp-table">
+      <thead><tr><th>Proceso</th><th>La sustancia…</th><th>Se llama…</th><th>#Ox…</th></tr></thead>
+      <tbody>
+        <tr><td class="ox-color">OXIDACIÓN</td><td>Pierde e⁻</td><td class="ox-color">Agente REDUCTOR</td><td>AUMENTA (más +)</td></tr>
+        <tr><td class="red-color">REDUCCIÓN</td><td>Gana e⁻</td><td class="red-color">Agente OXIDANTE</td><td>DISMINUYE (más −)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="analogy-box" style="margin-top:16px">
+      <h4>💡 TRUCO MENTAL</h4>
+      <p>El <strong>agente oxidante</strong> es el que "hace que el otro se oxide" → él mismo se <strong>REDUCE</strong>.<br>
+      El <strong>agente reductor</strong> es el que "hace que el otro se reduzca" → él mismo se <strong>OXIDA</strong>.</p>
+      <p style="margin-top:8px">El agente REDUCTOR es el "donante de sangre" (da electrones). El agente OXIDANTE es el "receptor" (recibe).</p>
+    </div>
+
+    <div class="example-block">
+      <h4>✏️ Ejemplo Resuelto — Problema 15.3</h4>
+      <p style="margin-bottom:12px">Reacción: &nbsp; \( \text{CO}_2(g) + \text{H}_2(g) \to \text{CO}(g) + \text{H}_2\text{O}(g) \)</p>
+      <div class="step"><div class="step-circle">1</div><div class="step-content"><strong>Asignar #s de oxidación:</strong><br>
+        CO₂: C=+4, O=−2 &nbsp;|&nbsp; H₂: H=0 &nbsp;|&nbsp; CO: C=+2, O=−2 &nbsp;|&nbsp; H₂O: H=+1, O=−2</div></div>
+      <div class="step"><div class="step-circle">2</div><div class="step-content"><strong>Analizar cambios:</strong><br>
+        H: 0→+1 (sube) → <span class="ox-color">H₂ SE OXIDÓ → H₂ es el agente REDUCTOR</span><br>
+        C: +4→+2 (baja) → <span class="red-color">C SE REDUJO → CO₂ es el agente OXIDANTE</span></div></div>
+      <div class="result-box">El número de oxidación que <strong>SUBE</strong> → OXIDACIÓN | El que <strong>BAJA</strong> → REDUCCIÓN</div>
+    </div>
+
+    <div class="example-block">
+      <h4>✏️ Estudio Complementario — 2Al + 3Sn²⁺ → 2Al³⁺ + 3Sn</h4>
+      <div class="step"><div class="step-circle">1</div><div class="step-content">Al: 0→+3 (sube) → <span class="ox-color">Al SE OXIDÓ → Al es agente REDUCTOR</span></div></div>
+      <div class="step"><div class="step-circle">2</div><div class="step-content">Sn: +2→0 (baja) → <span class="red-color">Sn²⁺ SE REDUJO → Sn²⁺ es agente OXIDANTE</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONCEPTO 4 — MÉTODO ION-ELECTRÓN
+══════════════════════════════════════════════════════════ -->
+<section id="concepto4">
+  <div class="sec-header"><div class="num">4</div><h2>MÉTODO ION-ELECTRÓN — 5 Pasos ✓</h2></div>
+  <div class="card">
+
+    <div class="green-box">
+      <p><strong style="color:var(--verde-dk)">✅ REGLAS DEL PROFE — OBLIGATORIAS:</strong></p>
+      <ul>
+        <li>El estado natural de un elemento es <strong>0 (cero)</strong> — siempre.</li>
+        <li>Los <strong>compuestos covalentes NO se separan</strong> en iones (H₂O, Cl₂, SO₄ en reacciones no iónicas, etc.)</li>
+        <li>En solución ácida: se balancea O con <strong>H₂O</strong> y H con <strong>H⁺</strong></li>
+        <li>En solución básica: primero balancea como ácido, luego convierte H⁺ usando <strong>OH⁻</strong></li>
+      </ul>
+    </div>
+
+    <div class="formula-block" style="margin-top:16px">
+      <h4>Los 5 Pasos del Método Ion-Electrón</h4>
+      <div class="steps-numbered">
+        <div class="step-n"><div class="step-n-circle">0</div><div class="step-n-body"><strong>NOMENCLATURA PRIMERO</strong> — Asigna #s de oxidación a TODOS los elementos. Identifica quién cambia.</div></div>
+        <div class="step-n"><div class="step-n-circle">1</div><div class="step-n-body"><strong>Ecuación iónica</strong> — Separa los electrolitos fuertes en sus iones. Los compuestos covalentes permanecen juntos.</div></div>
+        <div class="step-n"><div class="step-n-circle">2</div><div class="step-n-body"><strong>Dos medias reacciones</strong> — Una para oxidación y una para reducción. Solo los átomos que CAMBIAN su #Ox.</div></div>
+        <div class="step-n"><div class="step-n-circle">3</div><div class="step-n-body"><strong>Balancear cada media reacción:</strong>
+          <div class="sub-step">a) Balance átomos que cambian (ej: Cr, I, Cl…)</div>
+          <div class="sub-step">b) Balance O: agrega H₂O al lado que le falta O</div>
+          <div class="sub-step">c) Balance H: agrega H⁺ al lado que le falta H (en ácido)</div>
+          <div class="sub-step">d) Balance cargas: agrega e⁻ al lado con mayor carga positiva</div>
+        </div></div>
+        <div class="step-n"><div class="step-n-circle">4</div><div class="step-n-body"><strong>Igualar e⁻</strong> — Multiplica cada media reacción para que los e⁻ perdidos = e⁻ ganados (usa MMC).</div></div>
+        <div class="step-n"><div class="step-n-circle">5</div><div class="step-n-body"><strong>Sumar, cancelar, verificar</strong> — Suma las medias reacciones, cancela los e⁻ y los iones repetidos. Verifica átomos Y cargas.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     EJEMPLO DEL PROFE — K2Cr2O7 + HCl
+══════════════════════════════════════════════════════════ -->
+<section id="ejemplo-profe">
+  <div class="sec-header"><div class="num">★</div><h2>EJEMPLO GUIADO DEL PROFE — K₂Cr₂O₇ + HCl → CrCl₃ + KCl + H₂O + Cl₂</h2></div>
+  <div class="card">
+
+    <div class="analogy-box">
+      <h4>💡 Por qué este ejemplo es el más importante</h4>
+      <p>Este ejemplo tiene todos los elementos difíciles juntos: un dicromato (Cr₂O₇²⁻ con Cr=+6), un halógeno que se oxida (Cl⁻→Cl₂), y requiere multiplicar la media reacción por un factor (×3). Si dominas este, puedes con casi cualquier cosa.</p>
+    </div>
+
+    <div class="example-block">
+      <h4>✏️ Solución Paso a Paso — Ultra Detallada</h4>
+
+      <div class="step"><div class="step-circle">0</div><div class="step-content">
+        <strong>NOMENCLATURA — Asigna #s de oxidación (SIEMPRE PRIMERO)</strong>
+        <div class="sub-step">
+          K₂Cr₂O₇: &nbsp; K=<strong>+1</strong> (R4) &nbsp;|&nbsp; O=<strong>−2</strong> (R6) &nbsp;|&nbsp; Cr: 2(+1)+2Cr+7(−2)=0 → Cr=<strong>+6</strong><br>
+          HCl: &nbsp; H=<strong>+1</strong> (R7) &nbsp;|&nbsp; Cl=<strong>−1</strong> (R5)<br>
+          CrCl₃: &nbsp; Cl=−1 → Cr=<strong>+3</strong> &nbsp;|&nbsp; KCl: K=+1, Cl=−1<br>
+          H₂O: H=+1, O=−2 &nbsp;|&nbsp; Cl₂: Cl=<strong>0</strong> (estado natural, Regla 2)
+        </div>
+        <div class="sub-step" style="background:#D6E4F7">
+          🎯 <strong>¿Quién cambió?</strong><br>
+          Cr: +6 → +3 (bajó) → <span class="red-color">SE REDUJO</span> → agente oxidante<br>
+          Cl: −1 → 0 (subió) → <span class="ox-color">SE OXIDÓ</span> → agente reductor
+        </div>
+      </div></div>
+
+      <div class="step"><div class="step-circle">1</div><div class="step-content">
+        <strong>Ecuación iónica</strong>
+        <div class="sub-step">
+          K₂Cr₂O₇ → 2K⁺ + Cr₂O₇²⁻ (electrolito fuerte → se disocia)<br>
+          HCl → H⁺ + Cl⁻<br>
+          H₂O y Cl₂ → compuestos covalentes → <strong>NO se separan</strong><br>
+          <br>
+          Resultado: &nbsp; 2K⁺ + Cr₂O₇²⁻ + H⁺ + Cl⁻ → Cr³⁺ + 3Cl⁻ + K⁺ + Cl⁻ + H₂O + Cl₂
+        </div>
+        <div class="sub-step">💡 K⁺ aparece en ambos lados → ion espectador → se cancela al final.</div>
+      </div></div>
+
+      <div class="step"><div class="step-circle">2</div><div class="step-content">
+        <strong>Dos medias reacciones (solo los que cambian)</strong>
+        <div class="sub-step"><span class="red-color">Media reducción (Cr +6→+3):</span> &nbsp; Cr₂O₇²⁻ → 2Cr³⁺</div>
+        <div class="sub-step"><span class="ox-color">Media oxidación (Cl −1→0):</span> &nbsp; Cl⁻ → Cl₂</div>
+      </div></div>
+
+      <div class="step"><div class="step-circle">3</div><div class="step-content">
+        <strong>Balancear cada media reacción</strong>
+
+        <p style="color:var(--verde-dk); font-weight:bold; margin:10px 0 4px">── REDUCCIÓN ──</p>
+        <div class="sub-step">
+          Inicio: &nbsp; Cr₂O₇²⁻ → 2Cr³⁺<br>
+          <strong>a) Balance Cr:</strong> 2 Cr en reactivo, 2 en producto ✓ (ya está)<br>
+          <strong>b) Balance O:</strong> hay 7 O a la izquierda, ninguno a la derecha → agregar 7H₂O al lado derecho:<br>
+          &nbsp;&nbsp;&nbsp; Cr₂O₇²⁻ → 2Cr³⁺ + 7H₂O<br>
+          <strong>c) Balance H:</strong> hay 14 H en 7H₂O (lado derecho), ninguno a la izquierda → agregar 14H⁺ al reactivo (solución ácida):<br>
+          &nbsp;&nbsp;&nbsp; 14H⁺ + Cr₂O₇²⁻ → 2Cr³⁺ + 7H₂O<br>
+          <strong>d) Balance cargas:</strong><br>
+          &nbsp;&nbsp;&nbsp; Carga izquierda: 14(+1) + (−2) = +12<br>
+          &nbsp;&nbsp;&nbsp; Carga derecha: 2(+3) + 0 = +6<br>
+          &nbsp;&nbsp;&nbsp; Diferencia: +12 − +6 = 6 → agregar 6e⁻ al lado izquierdo (reducción = e⁻ a la izquierda):<br>
+          &nbsp;&nbsp;&nbsp; <strong>6e⁻ + 14H⁺ + Cr₂O₇²⁻ → 2Cr³⁺ + 7H₂O ✓</strong>
+        </div>
+
+        <p style="color:var(--rojo); font-weight:bold; margin:10px 0 4px">── OXIDACIÓN ──</p>
+        <div class="sub-step">
+          Inicio: &nbsp; Cl⁻ → Cl₂<br>
+          <strong>a) Balance Cl:</strong> 1 Cl en reactivo, 2 en Cl₂ → multiplicar Cl⁻ × 2:<br>
+          &nbsp;&nbsp;&nbsp; 2Cl⁻ → Cl₂<br>
+          <strong>b) No hay O ni H que balancear en esta media reacción ✓</strong><br>
+          <strong>c) Balance cargas:</strong><br>
+          &nbsp;&nbsp;&nbsp; Carga izquierda: 2(−1) = −2<br>
+          &nbsp;&nbsp;&nbsp; Carga derecha: 0<br>
+          &nbsp;&nbsp;&nbsp; Diferencia: 0 − (−2) = +2 → agregar 2e⁻ al lado derecho (oxidación = e⁻ a la derecha):<br>
+          &nbsp;&nbsp;&nbsp; <strong>2Cl⁻ → Cl₂ + 2e⁻ ✓</strong>
+        </div>
+      </div></div>
+
+      <div class="step"><div class="step-circle">4</div><div class="step-content">
+        <strong>Igualar electrones — MMC(6, 2) = 6</strong>
+        <div class="sub-step">
+          Reducción: pierde 6e⁻ &nbsp;|&nbsp; Oxidación: produce 2e⁻<br>
+          Multiplico <strong>la oxidación × 3</strong> para igualar a 6e⁻:<br>
+          3 × (2Cl⁻ → Cl₂ + 2e⁻) &nbsp;= &nbsp; <strong>6Cl⁻ → 3Cl₂ + 6e⁻</strong>
+        </div>
+        <div class="sub-step" style="background: var(--ambar-bg)">💡 El factor se aplica a TODO: reactivos, productos Y e⁻. No solo a los átomos.</div>
+      </div></div>
+
+      <div class="step"><div class="step-circle">5</div><div class="step-content">
+        <strong>Sumar y cancelar e⁻</strong>
+        <div class="sub-step">
+          Reducción: &nbsp; 6e⁻ + 14H⁺ + Cr₂O₇²⁻ → 2Cr³⁺ + 7H₂O<br>
+          Oxidación: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 6Cl⁻ → 3Cl₂ + 6e⁻<br>
+          ─────────────────────────────────────────────<br>
+          Total: &nbsp; <strong>14H⁺ + Cr₂O₇²⁻ + 6Cl⁻ → 2Cr³⁺ + 7H₂O + 3Cl₂</strong> &nbsp; (los 6e⁻ se cancelan)
+        </div>
+        <div class="sub-step">
+          Vuelvo a forma molecular (reintroduzco K⁺ y contraiones):
+        </div>
+        <div class="result-box">
+          <strong>K₂Cr₂O₇ + 14HCl → 2CrCl₃ + 2KCl + 7H₂O + 3Cl₂ ✓</strong>
+        </div>
+        <div class="sub-step" style="margin-top:10px">
+          ✔ Verificación: K(2=2), Cr(2=2), O(7=7), H(14=14), Cl(6+6+2=14=14) ✓
+        </div>
+      </div></div>
+    </div>
+
+    <div class="warn-box">
+      <h4>⛔ ERRORES COMUNES EN ESTE MÉTODO</h4>
+      <ul>
+        <li>Olvidar multiplicar los H⁺ y H₂O cuando escalas una media reacción — multiplica <strong>TODO</strong>.</li>
+        <li>Poner los e⁻ en el lado equivocado: reducción = e⁻ a la <strong>IZQUIERDA</strong>; oxidación = e⁻ a la <strong>DERECHA</strong>.</li>
+        <li>No cancelar los iones espectadores (K⁺, Na⁺, etc.) al final.</li>
+        <li>Separar compuestos covalentes (H₂O, Cl₂, SO₂) como si fueran iones — <strong>NO se separan</strong>.</li>
+        <li>No verificar: siempre cuenta átomos Y cargas en ambos lados antes de terminar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONCEPTO 5 — ÁCIDO vs BÁSICO
+══════════════════════════════════════════════════════════ -->
+<section id="concepto5">
+  <div class="sec-header"><div class="num">5</div><h2>SOLUCIÓN ÁCIDA vs BÁSICA ✓</h2></div>
+  <div class="card">
+
+    <table class="comp-table">
+      <thead><tr><th>Paso</th><th>Solución ÁCIDA</th><th>Solución BÁSICA</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Balance O</strong></td><td>Agregar H₂O al lado deficiente</td><td>Agregar H₂O al lado deficiente</td></tr>
+        <tr><td><strong>Balance H</strong></td><td>Agregar H⁺ al lado deficiente</td><td>Agregar H⁺ igual que en ácido primero</td></tr>
+        <tr><td><strong>Convertir a básica</strong></td><td>—</td><td>Agregar OH⁻ a AMBOS lados para neutralizar los H⁺</td></tr>
+        <tr><td><strong>Simplificar</strong></td><td>Cancelar e⁻</td><td>H⁺ + OH⁻ → H₂O; cancelar H₂O repetidas en ambos lados</td></tr>
+        <tr><td><strong>Verificar</strong></td><td>Cargas y átomos iguales</td><td>Cargas y átomos iguales + OH⁻ en productos</td></tr>
+      </tbody>
+    </table>
+
+    <div class="example-block" style="margin-top:16px">
+      <h4>✏️ Ejemplo Básica — 3Fe²⁺ + MnO₄⁻ → 3Fe³⁺ + MnO₂ (del libro)</h4>
+      <div class="step"><div class="step-circle">1</div><div class="step-content">Medias reacciones: Fe²⁺→Fe³⁺+e⁻ (oxid.) &nbsp;|&nbsp; MnO₄⁻→MnO₂ (red.)</div></div>
+      <div class="step"><div class="step-circle">2</div><div class="step-content">Balanceo como ácido primero:<br>
+        Red: 3e⁻ + 4H⁺ + MnO₄⁻ → MnO₂ + 2H₂O<br>
+        Oxid (×3): 3Fe²⁺ → 3Fe³⁺ + 3e⁻</div></div>
+      <div class="step"><div class="step-circle">3</div><div class="step-content">Total ácida: 4H⁺ + 3Fe²⁺ + MnO₄⁻ → 3Fe³⁺ + MnO₂ + 2H₂O</div></div>
+      <div class="step"><div class="step-circle">4</div><div class="step-content">Agregar 4OH⁻ a cada lado → 4H₂O + 3Fe²⁺ + MnO₄⁻ → 3Fe³⁺ + MnO₂ + 2H₂O + 4OH⁻</div></div>
+      <div class="step"><div class="step-circle">5</div><div class="step-content">Cancelar 2H₂O de ambos lados:</div></div>
+      <div class="result-box"><strong>2H₂O + 3Fe²⁺ + MnO₄⁻ → 3Fe³⁺ + MnO₂ + 4OH⁻ ✓</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONCEPTO 6 — DESPROPORCIÓN
+══════════════════════════════════════════════════════════ -->
+<section id="concepto6">
+  <div class="sec-header"><div class="num">6</div><h2>DESPROPORCIÓN Y CASOS ESPECIALES ◇</h2></div>
+  <div class="card">
+
+    <div class="formula-block">
+      <h4>¿Qué es la Desproporción?</h4>
+      <p>Ocurre cuando <strong>UN MISMO ELEMENTO</strong> actúa como agente oxidante Y reductor al mismo tiempo → el mismo elemento produce DOS productos con #s de oxidación DIFERENTES.</p>
+      <p style="margin-top:8px">🔍 <strong>Señal de alerta:</strong> el mismo elemento aparece como reactivo y en 2 productos distintos con diferente #Ox.</p>
+    </div>
+
+    <div class="example-block">
+      <h4>✏️ Caso del libro — MnCl₃ + H₂O → MnCl₂ + MnO₂ + HCl</h4>
+      <div class="step"><div class="step-circle">1</div><div class="step-content">Mn en MnCl₃ = <strong>+3</strong> (reactivo único)</div></div>
+      <div class="step"><div class="step-circle">2</div><div class="step-content">Mn en MnCl₂ = <strong>+2</strong> → bajó → <span class="red-color">se REDUJO</span></div></div>
+      <div class="step"><div class="step-circle">3</div><div class="step-content">Mn en MnO₂ = <strong>+4</strong> → subió → <span class="ox-color">se OXIDÓ</span></div></div>
+      <div class="result-box">El Mn con #Ox +3 actúa como <strong>reductor y oxidante a la vez</strong> → DESPROPORCIÓN</div>
+    </div>
+
+    <div style="margin-top:16px; background:var(--lavanda, #EDE7F6); border:1.5px solid #9575CD; border-radius:6px; padding:16px 20px;">
+      <h4 style="color:#6A1B9A; margin-bottom:10px">◇ Casos Redox Más Comunes en Exámenes</h4>
+      <ul style="margin-left:20px; line-height:1.8">
+        <li><strong>Permanganato (KMnO₄):</strong> Mn siempre se REDUCE — de +7 a +2 (en ácido) o +4 (en neutro/básico)</li>
+        <li><strong>Dicromato (K₂Cr₂O₇):</strong> Cr se reduce de +6 a +3 — agente oxidante fuerte muy común</li>
+        <li><strong>Metales con ácidos:</strong> Fe + H₂SO₄ → FeSO₄ + H₂ (H se reduce, Fe se oxida)</li>
+        <li><strong>Halógenos:</strong> Cl₂, Br₂, I₂ se reducen de 0 a −1 en la mayoría de reacciones</li>
+        <li><strong>Cl₂ en base (desproporción):</strong> Cl₂ + NaOH → NaCl + NaClO + H₂O (Cl: 0→−1 y 0→+1)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PRÁCTICA DEL LIBRO
+══════════════════════════════════════════════════════════ -->
+<section id="practica">
+  <div class="sec-header"><div class="num">✏</div><h2>PRÁCTICA DEL LIBRO — Enfoque en Nomenclatura + Ion-Electrón</h2></div>
+  <div class="card">
+
+    <div class="green-box">
+      <p><strong style="color:var(--verde-dk)">📌 Instrucción del profe: Practica DESDE LA NOMENCLATURA.</strong></p>
+      <p>Para cada ecuación: (1) asigna #s de oxidación a todos los elementos, (2) identifica quién se oxida y quién se reduce, (3) escribe las medias reacciones, (4) balancea por Ion-Electrón.</p>
+    </div>
+
+    <!-- Problema 1 -->
+    <div class="example-block" style="margin-top:20px">
+      <h4>⭐ Problema 1 — Fe + SnCl₄ → FeCl₃ + SnCl₂ (Nivel básico, medio ácido)</h4>
+      <div class="step"><div class="step-circle">0</div><div class="step-content">
+        <strong>Nomenclatura:</strong><br>
+        Fe libre: Fe=<strong>0</strong> (R2) &nbsp;|&nbsp; SnCl₄: Cl=−1 → Sn=<strong>+4</strong> &nbsp;|&nbsp; FeCl₃: Cl=−1 → Fe=<strong>+3</strong> &nbsp;|&nbsp; SnCl₂: Cl=−1 → Sn=<strong>+2</strong><br>
+        Fe: 0→+3 (sube) → <span class="ox-color">OXIDACIÓN</span> &nbsp;|&nbsp; Sn: +4→+2 (baja) → <span class="red-color">REDUCCIÓN</span>
+      </div></div>
+      <div class="step"><div class="step-circle">1-2</div><div class="step-content">
+        Medias reacciones:<br>
+        Oxidación: &nbsp; Fe → Fe³⁺ + 3e⁻<br>
+        Reducción: &nbsp; Sn⁴⁺ + 2e⁻ → Sn²⁺
+      </div></div>
+      <div class="step"><div class="step-circle">4</div><div class="step-content">MMC(3,2)=6 → Oxid×2, Red×3:<br>
+        2Fe → 2Fe³⁺ + 6e⁻ &nbsp;&nbsp; | &nbsp;&nbsp; 3Sn⁴⁺ + 6e⁻ → 3Sn²⁺</div></div>
+      <div class="result-box"><strong>2Fe + 3SnCl₄ → 2FeCl₃ + 3SnCl₂ ✓</strong></div>
+    </div>
+
+    <!-- Problema 2 -->
+    <div class="example-block">
+      <h4>⭐ Problema 2 — H₂O₂ + FeSO₄ + H₂SO₄ → Fe₂(SO₄)₃ + H₂O (¡OJO con el peróxido!)</h4>
+      <div class="step"><div class="step-circle">0</div><div class="step-content">
+        <strong>Nomenclatura (atención H₂O₂):</strong><br>
+        H₂O₂: H=+1, O=<strong>−1</strong> (¡PERÓXIDO, no −2!) &nbsp;|&nbsp; FeSO₄: Fe=<strong>+2</strong>, S=+6, O=−2<br>
+        Fe₂(SO₄)₃: Fe=<strong>+3</strong> &nbsp;|&nbsp; H₂O: O=−2<br>
+        Fe: +2→+3 → <span class="ox-color">OXIDACIÓN</span> &nbsp;|&nbsp; O (en H₂O₂): −1→−2 → <span class="red-color">REDUCCIÓN</span>
+      </div></div>
+      <div class="step"><div class="step-circle">2-3</div><div class="step-content">
+        Oxid: Fe²⁺ → Fe³⁺ + e⁻<br>
+        Red: H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O
+      </div></div>
+      <div class="step"><div class="step-circle">4-5</div><div class="step-content">MMC(1,2)=2 → Oxid×2:<br>
+        2Fe²⁺ → 2Fe³⁺ + 2e⁻ &nbsp;&nbsp; | &nbsp;&nbsp; H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O</div></div>
+      <div class="result-box"><strong>H₂O₂ + 2FeSO₄ + H₂SO₄ → Fe₂(SO₄)₃ + 2H₂O ✓</strong></div>
+    </div>
+
+    <!-- Problema 3 -->
+    <div class="example-block">
+      <h4>⭐⭐ Problema 3 — 2Al + 3Sn²⁺ → 2Al³⁺ + 3Sn (Nivel intermedio)</h4>
+      <div class="step"><div class="step-circle">0</div><div class="step-content">
+        Al libre=0 → Al³⁺=+3 → <span class="ox-color">OXIDACIÓN</span><br>
+        Sn²⁺=+2 → Sn libre=0 → <span class="red-color">REDUCCIÓN</span>
+      </div></div>
+      <div class="step"><div class="step-circle">2-3</div><div class="step-content">
+        Oxid: Al → Al³⁺ + 3e⁻<br>
+        Red: Sn²⁺ + 2e⁻ → Sn
+      </div></div>
+      <div class="step"><div class="step-circle">4-5</div><div class="step-content">MMC(3,2)=6 → Oxid×2, Red×3</div></div>
+      <div class="result-box"><strong>2Al + 3Sn²⁺ → 2Al³⁺ + 3Sn ✓</strong></div>
+    </div>
+
+    <!-- Problema 4 -->
+    <div class="example-block">
+      <h4>⭐⭐ Problema 4 — I⁻ + Cr₂O₇²⁻ → I₂ + Cr³⁺ (solución ácida, nivel avanzado)</h4>
+      <div class="step"><div class="step-circle">0</div><div class="step-content">
+        I⁻: I=−1 → I₂: I=0 → <span class="ox-color">OXIDACIÓN</span><br>
+        Cr₂O₇²⁻: Cr=+6 → Cr³⁺: Cr=+3 → <span class="red-color">REDUCCIÓN</span>
+      </div></div>
+      <div class="step"><div class="step-circle">2-3</div><div class="step-content">
+        Oxid: 2I⁻ → I₂ + 2e⁻<br>
+        Red: 6e⁻ + 14H⁺ + Cr₂O₇²⁻ → 2Cr³⁺ + 7H₂O
+      </div></div>
+      <div class="step"><div class="step-circle">4-5</div><div class="step-content">MMC(2,6)=6 → Oxid×3:</div></div>
+      <div class="result-box"><strong>14H⁺ + Cr₂O₇²⁻ + 6I⁻ → 2Cr³⁺ + 7H₂O + 3I₂ ✓</strong></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECCIÓN EXTRA — DIFICULTAD ALTA
+══════════════════════════════════════════════════════════ -->
+<div class="extra-header">
+  <h2>★ DIFICULTAD EXTRA — Prepárate para lo más difícil</h2>
+</div>
+<div class="extra-card" id="extra">
+
+  <div class="extra-example">
+    <h4>★ Extra 1 — CuS + HNO₃ → Cu(NO₃)₂ + NO + S + H₂O (dos elementos cambian)</h4>
+    <div class="step"><div class="step-circle">0</div><div class="step-content">
+      <strong>Nomenclatura:</strong> CuS: Cu=+2, S=−2 &nbsp;|&nbsp; HNO₃: H=+1, N=+5, O=−2<br>
+      Cu(NO₃)₂: Cu=+2 (no cambia) &nbsp;|&nbsp; NO: N=+2 &nbsp;|&nbsp; S libre: S=0<br>
+      S: −2→0 → <span class="ox-color">OXIDACIÓN (+2)</span> &nbsp;|&nbsp; N: +5→+2 → <span class="red-color">REDUCCIÓN (−3)</span>
+    </div></div>
+    <div class="step"><div class="step-circle">2-3</div><div class="step-content">
+      Oxid: S²⁻ → S + 2e⁻<br>
+      Red: 3e⁻ + 4H⁺ + NO₃⁻ → NO + 2H₂O
+    </div></div>
+    <div class="step"><div class="step-circle">4-5</div><div class="step-content">MMC(2,3)=6 → Oxid×3, Red×2:<br>
+      3S²⁻ → 3S + 6e⁻ &nbsp;&nbsp;|&nbsp;&nbsp; 6e⁻ + 8H⁺ + 2NO₃⁻ → 2NO + 4H₂O</div></div>
+    <div class="result-box"><strong>3CuS + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 3S + 4H₂O ✓</strong></div>
+    <p style="margin-top:8px; color:var(--gris); font-size:13px">💡 Cuando hay dos elementos que cambian en reactivos, balanceas el que cambia más nítidamente primero.</p>
+  </div>
+
+  <div class="extra-example">
+    <h4>★ Extra 2 — Sb₂(SO₄)₃ + KMnO₄ + H₂O → H₃SbO₄ + K₂SO₄ + MnSO₄ + H₂SO₄</h4>
+    <div class="step"><div class="step-circle">0</div><div class="step-content">
+      <strong>Nomenclatura:</strong> Sb en Sb₂(SO₄)₃: SO₄²⁻→S=+6; Sb: 2Sb+3(−2·4)=−6 → Sb=+3<br>
+      MnO₄⁻: Mn=+7 &nbsp;|&nbsp; H₃SbO₄: Sb=+5 &nbsp;|&nbsp; MnSO₄: Mn=+2<br>
+      Sb: +3→+5 → <span class="ox-color">OXIDACIÓN</span> &nbsp;|&nbsp; Mn: +7→+2 → <span class="red-color">REDUCCIÓN</span>
+    </div></div>
+    <div class="step"><div class="step-circle">2-3</div><div class="step-content">
+      Oxid: Sb³⁺ + 4H₂O → H₃SbO₄ + 5H⁺ + 2e⁻<br>
+      Red: 5e⁻ + 8H⁺ + MnO₄⁻ → Mn²⁺ + 4H₂O
+    </div></div>
+    <div class="step"><div class="step-circle">4-5</div><div class="step-content">MMC(2,5)=10 → Oxid×5, Red×2:<br>
+      5Sb³⁺ + 20H₂O → 5H₃SbO₄ + 25H⁺ + 10e⁻<br>
+      16H⁺ + 2MnO₄⁻ + 10e⁻ → 2Mn²⁺ + 8H₂O<br>
+      Cancelando: 9H⁺ desaparecen, 12H₂O se cancelan</div></div>
+    <div class="result-box"><strong>5Sb₂(SO₄)₃ + 4KMnO₄ + 12H₂O → 10H₃SbO₄ + 2K₂SO₄ + 4MnSO₄ + 5H₂SO₄ ✓</strong></div>
+  </div>
+
+</div>
+
+<!-- TABLA COMPARATIVA -->
+<section id="comparativa">
+  <div class="sec-header"><div class="num">📊</div><h2>TABLA COMPARATIVA COMPLETA</h2></div>
+  <div class="card">
+    <table class="comp-table">
+      <thead><tr><th>Característica</th><th>OXIDACIÓN</th><th>REDUCCIÓN</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Electrones</strong></td><td class="ox-color">PIERDE e⁻</td><td class="red-color">GANA e⁻</td></tr>
+        <tr><td><strong>#Oxidación</strong></td><td class="ox-color">AUMENTA (más +)</td><td class="red-color">DISMINUYE (más −)</td></tr>
+        <tr><td><strong>La sustancia</strong></td><td class="ox-color">Se OXIDA</td><td class="red-color">Se REDUCE</td></tr>
+        <tr><td><strong>Rol del agente</strong></td><td class="ox-color">Agente REDUCTOR</td><td class="red-color">Agente OXIDANTE</td></tr>
+        <tr><td><strong>e⁻ en media reacción</strong></td><td class="ox-color">Al DERECHO (productos)</td><td class="red-color">Al IZQUIERDO (reactivos)</td></tr>
+        <tr><td><strong>OIL RIG</strong></td><td class="ox-color">OIL = Oxidation Is Loss</td><td class="red-color">RIG = Reduction Is Gain</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CHEATSHEET FINAL
+══════════════════════════════════════════════════════════ -->
+<div class="cheatsheet" id="cheatsheet">
+  <h2>📋 CHEATSHEET FINAL — Todo en una página</h2>
+  <div class="cs-grid">
+
+    <div class="cs-card">
+      <h4>🔑 MNEMOTÉCNICOS</h4>
+      <ul>
+        <li><span class="cs-highlight">OIL RIG</span> → Oxidation Is Loss | Reduction Is Gain</li>
+        <li>#Ox <strong>sube</strong> → OXIDÓ (perdió e⁻)</li>
+        <li>#Ox <strong>baja</strong> → REDUJO (ganó e⁻)</li>
+        <li>Oxidado → Agente <span class="cs-highlight">REDUCTOR</span></li>
+        <li>Reducido → Agente <span class="cs-highlight">OXIDANTE</span></li>
+      </ul>
+    </div>
+
+    <div class="cs-card">
+      <h4>⚡ 7 REGLAS EXPRESS</h4>
+      <ul>
+        <li>R1: Mol. neutra = 0 | Ion = carga</li>
+        <li>R2: Elemento libre = 0</li>
+        <li>R3: Ion solo = su carga</li>
+        <li>R4: Grupo 1A=+1 | 2A=+2</li>
+        <li>R5: F=−1 siempre | Cl,Br,I=−1 (sin O/F)</li>
+        <li>R6: O=−2 (H₂O₂→−1, OF₂→+1)</li>
+        <li>R7: H=+1 (no-metal) | H=−1 (metal=hidruro)</li>
+      </ul>
+    </div>
+
+    <div class="cs-card">
+      <h4>🔬 MÉTODO ION-ELECTRÓN</h4>
+      <ul>
+        <li><span class="cs-highlight">0.</span> Nomenclatura PRIMERO</li>
+        <li><span class="cs-highlight">1.</span> Ecuación iónica (sep. electrolitos)</li>
+        <li><span class="cs-highlight">2.</span> Dos medias reacciones</li>
+        <li><span class="cs-highlight">3.</span> Balance: átomos → O(H₂O) → H(H⁺) → cargas(e⁻)</li>
+        <li><span class="cs-highlight">4.</span> Igualar e⁻ (MMC)</li>
+        <li><span class="cs-highlight">5.</span> Sumar, cancelar, verificar</li>
+        <li class="cs-warn">Básica: al final H⁺ + OH⁻ → H₂O</li>
+      </ul>
+    </div>
+
+    <div class="cs-card">
+      <h4>🚫 ERRORES A EVITAR</h4>
+      <ul>
+        <li class="cs-warn">H₂O₂ → O=−1, NO −2</li>
+        <li class="cs-warn">e⁻ izq.=reducción | e⁻ der.=oxidación</li>
+        <li class="cs-warn">NO separar compuestos covalentes</li>
+        <li class="cs-warn">Multiplicar TODO al escalar media reacción</li>
+        <li class="cs-warn">Verificar cargas Y átomos siempre</li>
+        <li class="cs-warn">Elemento libre → #Ox=0 SIEMPRE</li>
+      </ul>
+    </div>
+
+    <div class="cs-card" style="grid-column: span 2">
+      <h4>📌 ELEMENTOS MÁS FRECUENTES EN EXAMEN</h4>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:6px">
+        <div class="formula-line">Cr₂O₇²⁻ → Cr=+6 → Cr³⁺ (+3) RED.</div>
+        <div class="formula-line">MnO₄⁻ → Mn=+7 → Mn²⁺ (+2) RED. (ácido)</div>
+        <div class="formula-line">MnO₄⁻ → Mn=+7 → MnO₂ (+4) RED. (básico)</div>
+        <div class="formula-line">H₂O₂ → O=−1 → H₂O (−2) RED.</div>
+        <div class="formula-line">Cl⁻ → Cl=−1 → Cl₂ (0) OX.</div>
+        <div class="formula-line">Fe²⁺ → Fe³⁺ OX. | Fe³⁺ → Fe²⁺ RED.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:20px; color:#94A3B8; font-size:13px">
+    ⚗️ Química 12vo — Instituto Bern Bautista Bilingüe — Junio 2026
+  </div>
+</div>
+
+</main>
+</body>
+</html>
